@@ -34,13 +34,13 @@ than trusting a child's word.
 ## License
 
 Source-available under the **PolyForm Noncommercial License 1.0.0**. Copyright (c)
-2026 Mazurov N.N.
+2025 Mazurov N.N.
 
 - Free to use, study, modify, and share for any **noncommercial** purpose —
   personal use, research and science, and education.
 - **No commercial use**; companies and commercial products/services need a separate
-  commercial license. A **Mazzy Command Center Enterprise** edition is offered
-  commercially.
+  commercial license. A **Mazzy Command Center Enterprise** edition and commercial
+  licenses are planned / available on request.
 - Keep all author/copyright/license notices; do not rename the software, remove
   attribution, or present modified versions under the same name without written
   permission.
