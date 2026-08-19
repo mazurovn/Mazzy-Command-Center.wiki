@@ -1,11 +1,21 @@
 # Features
 
+## Orchestration & engine
+
+Mazzy owns orchestration through a three-authority split: a pure **scheduler** in
+the kernel plans what runs next; a separate, network-less **executor** is the only
+component that dispatches; and a replaceable **execution provider** runs the agent
+(`pi-subagents` today, Mazzy's own engine as it lands). Building on this boundary
+*(direction)*: a first-party **sub-agent engine**, a declarative **sub-agent
+creator** (agents, capability ceilings, budgets, prompt contracts), and
+**meta-agents** (agents whose output is proposals others act on).
+
 ## Parent-only tools (LLM surface)
 
 | Tool | Purpose |
 |---|---|
 | `mazzy_task` | Create / list / get / update durable tasks. Revisioned; `DONE` needs PASS evidence. |
-| `mazzy_route` | Read-only policy preflight for delegation. Never spawns. |
+| `mazzy_route` | Read-only policy preflight for delegation (planning only; the executor dispatches). |
 | `mazzy_assignment` | Parent-attested run binding, completion import, reviewer evidence. |
 | `mazzy_discussion` | Read and answer a durable task discussion. |
 | `mazzy_control` | Claim / complete / fail dashboard GO / PAUSE / STOP requests. |
@@ -43,7 +53,7 @@ The graph is assembled server-side from a registry of pluggable **sources**:
 - a **code↔spec** source (identifiers bound to their governing spec clauses),
 - a **spec** source (clauses extracted from the project's docs),
 - a **backlog** source (tasks linked to the clauses they cite),
-- reserved **memory** and **vector** sources for future tiered-memory/RAG work.
+- first-class **memory** and **vector** sources for tiered-memory (hot/warm/cold) and RAG, landing incrementally.
 
 A missing source degrades to a greyed legend chip, never an error. Rendering is a
 vendored, CSP-safe SVG renderer with **no external dependency**; all filtering is
