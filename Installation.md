@@ -23,7 +23,7 @@ cd Mazzy-Command-Center
 npm install
 
 # From your Pi project, install this checkout as a project-local package:
-pi install -l /path/to/Mazzy-Command-Center
+pi install npm:@mazurovn/mazzy-command-center
 # then restart Pi so it discovers the extension.
 ```
 
